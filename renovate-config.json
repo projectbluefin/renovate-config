@@ -3,6 +3,10 @@
   "onboarding": true,
   "platform": "github",
   "autodiscover": true,
+  "autodiscoverFilter": [
+    "projectbluefin/*",
+    "!projectbluefin/server"
+  ],
   "requireConfig": "required",
   "inheritConfig": true,
   "inheritConfigRepoName": "{{parentOrg}}/renovate-config",
@@ -21,13 +25,6 @@
         "^node scripts/update-node-pins\\.mjs$",
         "^node scripts/update-tmux-pins\\.mjs$",
         "^node scripts/update-requirements-ci-hashes\\.mjs$"
-      ]
-    },
-    {
-      "repository": "projectbluefin/server",
-      "allowedCommands": [
-        "^python3 \\.github/scripts/sync-pins\\.py --changed$",
-        "^python3 \\.github/scripts/sync-junction\\.py$"
       ]
     }
   ]

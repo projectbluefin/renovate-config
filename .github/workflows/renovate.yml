@@ -13,6 +13,9 @@ on:
   schedule:
     # Every 3 hours
     - cron: "0 */3 * * *"
+  repository_dispatch:
+    types:
+      - server-release
   workflow_dispatch:
     inputs:
       log-level:
@@ -23,6 +26,14 @@ on:
         options:
           - info
           - debug
+      target:
+        description: "Which config to run: org (all except server) or server (event-driven post-release batch)"
+        required: false
+        default: org
+        type: choice
+        options:
+          - org
+          - server
 
 jobs:
   renovate:
@@ -50,13 +61,13 @@ jobs:
           LOG_LEVEL: ${{ github.event.inputs.log-level || 'info' }}
         with:
           token: ${{ steps.get-token.outputs.token }}
-          configurationFile: ./renovate-config.json
+          configurationFile: ${{ (github.event_name == 'repository_dispatch' || github.event.inputs.target == 'server') && './renovate-server.json' || './renovate-config.json' }}
 
   dispatch-pr-queue-refresh:
     needs: renovate
     if: >-
       needs.renovate.result == 'success' &&
-      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch')
     runs-on: ubuntu-latest
     steps:
       - name: Get Token

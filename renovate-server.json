@@ -1,0 +1,28 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "onboarding": false,
+  "platform": "github",
+  "autodiscover": false,
+  "requireConfig": "required",
+  "inheritConfig": true,
+  "inheritConfigRepoName": "{{parentOrg}}/renovate-config",
+  "inheritConfigFileName": "org-inherited-config.json",
+  "inheritConfigStrict": true,
+  "force": {
+    "schedule": [
+      "at any time"
+    ],
+    "automergeSchedule": [
+      "at any time"
+    ]
+  },
+  "repositories": [
+    {
+      "repository": "projectbluefin/server",
+      "allowedCommands": [
+        "^python3 \\.github/scripts/sync-pins\\.py --changed$",
+        "^python3 \\.github/scripts/sync-junction\\.py$"
+      ]
+    }
+  ]
+}

@@ -11,6 +11,7 @@ on:
       - "renovate.json5"
       - "org-inherited-config.json"
       - "renovate-config.json"
+      - "renovate-server.json"
 
 jobs:
   validate:
@@ -40,4 +41,9 @@ jobs:
       - name: Validate runner config
         env:
           CONFIG_FILE: 'renovate-config.json'
+        run: renovate-config-validator --strict "${CONFIG_FILE}"
+
+      - name: Validate server post-release runner config
+        env:
+          CONFIG_FILE: 'renovate-server.json'
         run: renovate-config-validator --strict "${CONFIG_FILE}"
