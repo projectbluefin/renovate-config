@@ -22,6 +22,13 @@
         "^node scripts/update-tmux-pins\\.mjs$",
         "^node scripts/update-requirements-ci-hashes\\.mjs$"
       ]
+    },
+    {
+      "repository": "projectbluefin/server",
+      "allowedCommands": [
+        "^python3 \\.github/scripts/sync-pins\\.py --changed$",
+        "^python3 \\.github/scripts/sync-junction\\.py$"
+      ]
     }
   ]
 }
